@@ -1,15 +1,22 @@
 # rag-from-scratch
 
-**Learn how RAG (Retrieval-Augmented Generation) works in 5 minutes — pure Python, zero API keys, zero installs.**
+**Learn RAG (Retrieval-Augmented Generation) step by step in pure Python — zero installs, zero API keys, zero scary math.**
 
-### Start Here (Beginner-Friendly!)
-👉 **Open [`rag_from_scratch.ipynb`](./rag_from_scratch.ipynb)** — a simple, visual, 6-step Jupyter notebook with **zero scary math** and **pre-run outputs** you can read right on GitHub:
-1. Load 4 tiny notes (our "book")
-2. Chop text into small pieces (**chunking**)
-3. **Keyword Search** (simple word matching)
-4. **Vector Search** (matching *meaning* with 4-number lists + cosine similarity)
-5. Build an AI prompt with **`[doc-id]` citations**
-6. Test if search actually works (**`Recall@2`**)
+Start with the quick **all-in-one notebook**, or go through the **6 detailed subfolders** one small topic at a time (each subfolder has a simple `README.md` + a runnable `.ipynb` notebook with pre-run outputs!).
+
+---
+
+## Step-by-Step Learning Path
+
+| Step | Subfolder | What You Learn | Notebook |
+| :---: | :--- | :--- | :--- |
+| **Start** | [`rag_from_scratch.ipynb`](./rag_from_scratch.ipynb) | Quick 5-minute all-in-one overview | [Open](./rag_from_scratch.ipynb) |
+| **01** | [`01-loading-and-chunking/`](./01-loading-and-chunking/README.md) | Clean text, fixed vs overlapping vs sentence chunks, SHA-256 dedup | [Open](./01-loading-and-chunking/loading_and_chunking.ipynb) |
+| **02** | [`02-keyword-search/`](./02-keyword-search/README.md) | Word overlap → **TF-IDF** → **Okapi BM25** side-by-side | [Open](./02-keyword-search/keyword_search.ipynb) |
+| **03** | [`03-vector-search/`](./03-vector-search/README.md) | Embeddings, cosine similarity, metadata filter, char 3-gram typo match | [Open](./03-vector-search/vector_search.ipynb) |
+| **04** | [`04-hybrid-search/`](./04-hybrid-search/README.md) | Combine keyword + vector results with **Reciprocal Rank Fusion (RRF)** | [Open](./04-hybrid-search/hybrid_search.ipynb) |
+| **05** | [`05-prompts-and-citations/`](./05-prompts-and-citations/README.md) | XML `<context>` prompts, `[doc-id]` citation check, simple guardrails | [Open](./05-prompts-and-citations/prompts_and_citations.ipynb) |
+| **06** | [`06-evaluation/`](./06-evaluation/README.md) | Score retrieval honestly with **`Recall@K`** & **`MRR`** | [Open](./06-evaluation/evaluation.ipynb) |
 
 ---
 
@@ -17,34 +24,31 @@
 
 ```mermaid
 flowchart LR
-    A["Your Notes"] --> B["Chop into Chunks"]
-    B --> C["Search (Keywords + Vectors)"]
-    C --> D["Put Best Note in Prompt"]
-    D --> E["AI Answers with Citation"]
+    A["01. Load & Chunk"] --> B["02. Keyword Search (BM25)"]
+    A --> C["03. Vector Search (Cosine)"]
+    B --> D["04. Hybrid Search (RRF)"]
+    C --> D
+    D --> E["05. Prompt + Citations"]
+    D --> F["06. Eval (Recall@K / MRR)"]
 ```
 
 ---
 
-## Run Locally (Optional)
+## Full Modular Package (After the Notebooks)
+
+| File / Folder | Purpose |
+| :--- | :--- |
+| `demo.py` | 1-command CLI walkthrough combining every step |
+| `src/` | Clean modules: `loader`, `chunker`, `tfidf`, `bm25`, `vector_store`, `hybrid`, `generator`, `evaluate` |
+| `data/` | Sample `.md` docs + `eval_dataset.jsonl` (11 golden queries) |
+| `tests/test_rag.py` | 7 passing `unittest` tests |
 
 ```bash
 git clone https://github.com/omkar333333/rag-from-scratch.git
 cd rag-from-scratch
+python demo.py
+python -m unittest discover -s tests -v
 ```
-- **Easy version:** open `rag_from_scratch.ipynb` in VS Code or Jupyter and press `Shift + Enter`.
-- **Full modular version:** run `python demo.py` (or `python -m unittest discover -s tests -v`).
-
----
-
-## Folder Guide
-
-| File / Folder | Level | What's Inside |
-| :--- | :--- | :--- |
-| **`rag_from_scratch.ipynb`** | **Beginner** | Simple 6-step notebook (best place to start!) |
-| `demo.py` | Intermediate | Full CLI pipeline demo |
-| `src/` | Intermediate | Modular `loader`, `chunker`, `tfidf`, `bm25`, `vector_store`, `hybrid` (RRF), `generator`, `evaluate` |
-| `data/` | Both | Sample `.md` notes + `eval_dataset.jsonl` |
-| `tests/test_rag.py` | Intermediate | 7 passing `unittest` tests |
 
 ---
 
