@@ -1,5 +1,10 @@
 # rag-from-scratch
 
+[![Tests](https://github.com/omkar333333/rag-from-scratch/actions/workflows/tests.yml/badge.svg)](https://github.com/omkar333333/rag-from-scratch/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen)
+
 **Learn RAG (Retrieval-Augmented Generation) step by step in pure Python — zero installs, zero API keys, zero scary math.**
 
 Start with the quick **all-in-one notebook**, or go through the **6 detailed subfolders** one small topic at a time (each subfolder has a simple `README.md` + a runnable `.ipynb` notebook with pre-run outputs!).
