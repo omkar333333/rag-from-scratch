@@ -1,0 +1,11 @@
+{"query": "How does Reciprocal Rank Fusion combine BM25 and vector search?", "expected_doc": "embeddings_and_search"}
+{"query": "Why use .get() on LLM JSON dictionaries?", "expected_doc": "python_basics"}
+{"query": "What happens in the offline ingestion stage with SHA-256 hashes?", "expected_doc": "rag_architecture"}
+{"query": "How do you measure retrieval quality with Recall@K and MRR?", "expected_doc": "prompt_engineering"}
+{"query": "When does cosine similarity equal dot product?", "expected_doc": "embeddings_and_search"}
+{"query": "How do XML delimiters reduce prompt injection risk?", "expected_doc": "prompt_engineering"}
+{"query": "How does RAG ground answers with inline citations?", "expected_doc": "rag_architecture"}
+{"query": "What are Python's core data types and dynamic typing?", "expected_doc": "python_basics"}
+{"query": "embedings cosin similarty vectors", "expected_doc": "embeddings_and_search"}
+{"query": "KeyError crasches optional dict fields", "expected_doc": "python_basics"}
+{"query": "deduping chunks overlap sha256", "expected_doc": "rag_architecture"}
